@@ -6,7 +6,7 @@
 
 ## 下载安装
 
-到 [Releases](../../releases) 下载 `Antigravity中文插件-x.y.z.msi`，双击安装：
+到 [Releases](../../releases) 下载 `Antigravity-zh-plugin-x.y.z.msi`，双击安装：
 
 - 不需要管理员权限，也不需要另装 Node.js。
 - Antigravity 正在运行时会弹窗询问是否关闭，装完自动重新打开。
