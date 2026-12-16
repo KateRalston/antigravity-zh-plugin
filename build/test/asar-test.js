@@ -1,0 +1,26 @@
+// 用真实 app.asar 的副本测试：原样重写应逐字节一致；打补丁再去补丁应还原
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+process.noAsar = true;
+const I = require(path.join(__dirname, '..', '..', 'Antigravity中文插件', 'plugin', 'installer.js'));
+const src = process.argv[2], work = process.argv[3];
+fs.mkdirSync(work, { recursive: true });
+const orig = path.join(work, 'orig.asar'); fs.copyFileSync(src, orig);
+const h = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+let a = I.openAsar(orig);
+I.writeAsar(a, {}, path.join(work, 'same.asar'));
+console.log('原样重写一致：', h(orig) === h(path.join(work, 'same.asar')));
+I.writeAsar(a, I.buildPatch(a), path.join(work, 'patched.asar'));
+I.closeAsar(a);
+I.verify(path.join(work, 'patched.asar'), true);
+console.log('打补丁后校验通过');
+a = I.openAsar(path.join(work, 'patched.asar'));
+I.writeAsar(a, I.buildPatch(a), path.join(work, 'patched2.asar'));
+console.log('重复安装结果一致：', h(path.join(work, 'patched.asar')) === h(path.join(work, 'patched2.asar')));
+I.writeAsar(a, I.buildUnpatch(a), path.join(work, 'unpatched.asar'));
+I.closeAsar(a);
+I.verify(path.join(work, 'unpatched.asar'), false);
+console.log('卸载后与原版逐字节一致：', h(orig) === h(path.join(work, 'unpatched.asar')));
+const b = I.openAsar(path.join(work, 'patched.asar'));
+console.log(I.readFile(b, 'dist/main.js').toString().split('\n').slice(0, 3).join('\n'));
+fs.writeFileSync(path.join(work, 'preload.patched.js'), I.readFile(b, 'dist/preload.js'));
+I.closeAsar(b);

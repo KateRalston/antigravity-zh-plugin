@@ -1,0 +1,9 @@
+# Antigravity 自带的完整语言包（Google 的内容，不随仓库发布；测试时从本机 Antigravity 导出）
+build/ref/i18n-en.json
+build/ref/i18n-zh-CN.json
+# 构建产物：MSI 放在 GitHub Releases 里
+dist/
+*.msi
+*.exe
+node_modules/
+.claude/

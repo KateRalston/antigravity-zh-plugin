@@ -1,0 +1,19 @@
+{
+  "说明": "改完这个文件后，重新运行“安装中文插件.cmd”才会生效。字体按顺序挑选：排在前面、而且电脑里装了的字体优先使用；汉字会自动落到列表里第一个带中文的字体上。",
+  "替换界面字体": true,
+  "界面字体": [
+    "Anthropic Sans",
+    "Styrene B",
+    "Noto Sans SC",
+    "Source Han Sans SC",
+    "Source Han Sans CN",
+    "思源黑体",
+    "HarmonyOS Sans SC",
+    "MiSans",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    "system-ui",
+    "sans-serif"
+  ],
+  "代码字体": []
+}
