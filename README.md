@@ -59,3 +59,7 @@ node build/test/asar-test.js <app.asar 路径> <临时目录>   # 打补丁 / �
 ## 字体
 
 默认字体列表为 Anthropic Sans、Styrene B、思源黑体（Noto Sans SC）……微软雅黑。Anthropic 的字体是商业授权字体，本插件不附带，电脑上装了才会用到。可以在 `设置.json` 里改。
+
+## 许可证
+
+[MIT](LICENSE)。Antigravity 是 Google 的产品，本插件只包含翻译和补丁代码，不包含 Antigravity 本身的任何文件。
