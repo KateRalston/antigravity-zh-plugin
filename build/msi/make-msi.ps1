@@ -112,8 +112,8 @@ $ProductCode = '{' + [guid]::NewGuid().ToString().ToUpper() + '}'
 $props = [ordered]@{
   ProductCode = $ProductCode; UpgradeCode = $UpgradeCode
   ProductName = 'Antigravity 中文插件'; ProductVersion = $Version; ProductLanguage = '2052'
-  Manufacturer = 'Antigravity 中文插件（非官方）'
-  ARPCOMMENTS = '把 Antigravity 的界面翻译成简体中文。卸载时会把 Antigravity 还原为原版。'
+  Manufacturer = 'KateRalston'
+  ARPCOMMENTS = '非官方社区插件，把 Antigravity 的界面翻译成简体中文。卸载时会把 Antigravity 还原为原版。由 Claude（Anthropic 的 AI 助手）协助开发。'
   ARPNOMODIFY = '1'; MSIRESTARTMANAGERCONTROL = 'Disable'
   SecureCustomProperties = 'OLDPRODUCTFOUND;AGZHAPPDIR'
 }
@@ -220,9 +220,9 @@ $si = $db.SummaryInformation(20)
 $si.Property(1) = 936
 $si.Property(2) = '安装数据库'
 $si.Property(3) = 'Antigravity 中文插件'
-$si.Property(4) = 'Antigravity 中文插件（非官方）'
+$si.Property(4) = 'KateRalston'
 $si.Property(5) = 'Installer'
-$si.Property(6) = '把 Antigravity 的界面翻译成简体中文。'
+$si.Property(6) = '非官方社区插件，把 Antigravity 的界面翻译成简体中文。由 Claude 协助开发。'
 $si.Property(7) = 'Intel;2052'
 $si.Property(9) = '{' + [guid]::NewGuid().ToString().ToUpper() + '}'
 $si.Property(12) = Get-Date

@@ -3,6 +3,8 @@
 把 Google Antigravity 桌面版的界面全部显示为简体中文，并把界面字体换成更好看的中文字体（默认思源黑体）。
 
 > 非官方社区插件，与 Google 无关。适用于 Windows 版 Antigravity 2.41.1。
+>
+> 作者：KateRalston。由 Claude（Anthropic 的 AI 助手）协助开发。
 
 ## 下载安装
 
